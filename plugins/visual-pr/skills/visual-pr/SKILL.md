@@ -1,7 +1,6 @@
 ---
 name: visual-pr
 description: Only use when the user explicitly invokes this skill by name.
-disable-model-invocation: true
 ---
 
 # Describe a Pull Request

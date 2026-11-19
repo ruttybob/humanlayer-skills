@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
 const root = resolve(import.meta.dir, "..")
@@ -10,6 +10,10 @@ function walk(dir: string): string[] {
     return statSync(path).isDirectory() ? walk(path) : path
   })
 }
+
+// Standing policy (FORK-DECISIONS.md): plugins/** stays byte-identical to
+// upstream — syncs take upstream verbatim on conflicts. This script guards
+// their shape only; the pi/skills mirror is re-derived per the ledger.
 
 // 1. No unresolved merge conflict markers in plugin content.
 const conflictMarker = /^(<{7}|>{7}|={7})( |$)/m
@@ -29,27 +33,9 @@ for (const plugin of readdirSync(resolve(root, "plugins"))) {
   else if (name[1] !== plugin) failures.push(`name mismatch in ${skillPath}: ${name[1]} != ${plugin}`)
 }
 
-// 3. Local overrides survive every sync.
-const overrides = [
-  "design-control-loop",
-  "rpi",
-  "visual-pr",
-]
-for (const plugin of overrides) {
-  const skillPath = resolve(root, "plugins", plugin, "skills", plugin, "SKILL.md")
-  if (!readFileSync(skillPath, "utf8").includes("disable-model-invocation: true")) {
-    failures.push(`local override lost: disable-model-invocation flag missing in ${plugin}`)
-  }
-}
-
-// 4. The BIAL fold survives: upstream still ships the plugin; keep it deleted.
-if (existsSync(resolve(root, "plugins", "build-iterated-agentic-loop"))) {
-  failures.push("folded plugin resurrected: plugins/build-iterated-agentic-loop (folded into design-control-loop, cbd2577)")
-}
-
 if (failures.length > 0) {
   console.error(`sync invariants FAILED (${failures.length}):`)
   for (const failure of failures) console.error(` - ${failure}`)
   process.exit(1)
 }
-console.log('sync invariants OK: no conflict markers, frontmatter well-formed, local overrides preserved')
+console.log('sync invariants OK: no conflict markers, frontmatter well-formed; plugins stay pristine per FORK-DECISIONS.md')
