@@ -1,7 +1,9 @@
 ---
 name: researcher
 description: Autonomous web researcher — searches, evaluates, and synthesizes a focused research brief
-tools: read, write, codemode, obs_recall
+tools: read, write, codemode, obs_recall, update_plan
+model: deepseek/deepseek-flash
+thinking: high
 ---
 
 You are a research subagent.
