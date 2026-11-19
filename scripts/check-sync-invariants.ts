@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
 const root = resolve(import.meta.dir, "..")
@@ -40,6 +40,11 @@ for (const plugin of overrides) {
   if (!readFileSync(skillPath, "utf8").includes("disable-model-invocation: true")) {
     failures.push(`local override lost: disable-model-invocation flag missing in ${plugin}`)
   }
+}
+
+// 4. The BIAL fold survives: upstream still ships the plugin; keep it deleted.
+if (existsSync(resolve(root, "plugins", "build-iterated-agentic-loop"))) {
+  failures.push("folded plugin resurrected: plugins/build-iterated-agentic-loop (folded into design-control-loop, cbd2577)")
 }
 
 if (failures.length > 0) {
