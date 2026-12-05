@@ -1,0 +1,10 @@
+{
+  "name": "humanlayer-skills",
+  "private": true,
+  "description": "HumanLayer skills — pi package manifest for the fork's pi/skills mirror",
+  "license": "MIT",
+  "keywords": ["pi-package"],
+  "pi": {
+    "skills": ["./pi/skills"]
+  }
+}
