@@ -51,6 +51,8 @@ The RPI framework authors recommend not committing the artifacts.
 
 Number new workflow documents using the next available `NN-` prefix in the task directory. Keep the existing path when updating a document. Save supporting mockups and diagrams beside the documents and link them as ordinary local files.
 
+Write workflow documents in Russian — they are human-facing prose. Keep machine-facing text in English even inside Russian prose: code, file paths, identifiers, commit messages, CLI flags, verbatim terminal output, and YAML frontmatter keys.
+
 Workflow document frontmatter includes `repos`, a list of zero or more repositories with `identifier` and `sha` for each entry. Use `repos: []` when none apply. Quote string values as needed for valid YAML.
 
 ## Review the Document
