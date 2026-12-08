@@ -2,6 +2,13 @@
 name: rpi
 description: Only use when the user explicitly invokes this skill by name.
 disable-model-invocation: true
+argument-hints:
+  - research
+  - design
+  - prd
+  - tdd
+  - outline
+  - implement
 ---
 
 # Research, Design, and Implement
