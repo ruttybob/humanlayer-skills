@@ -4,7 +4,7 @@ How this fork diverges from upstream, and what a sync must preserve.
 
 ## Standing policy: upstream-owned paths stay pristine
 
-Upstream owns `plugins/**`, `.claude-plugin/**`, and `README.md`. This fork keeps them byte-identical to upstream — take upstream verbatim on every conflict; a local edit there is a bug. All fork identity lives in fork-only paths: `pi/**` (the pi skills mirror below), `package.json` (the pi package manifest for that mirror; upstream ships none), `.github/**`, `.agents/**`, `AGENTS.md`, `FORK-DECISIONS.md`, `scripts/check-sync-invariants.ts`.
+Upstream owns `plugins/**`, `.claude-plugin/**`, and `README.md`. This fork keeps them byte-identical to upstream — take upstream verbatim on every conflict; a local edit there is a bug. All fork identity lives in fork-only paths: `pi/**` (the pi skills mirror below), `package.json` (the pi package manifest for that mirror; upstream ships none), `.github/**`, `.agents/**`, `AGENTS.md`, `FORK-DECISIONS.md`, `docs/agents/issue-tracker.md` (the tracker doc `AGENTS.md` points at; upstream ships none), `scripts/check-sync-invariants.ts`.
 
 Former plugins deltas (the fold of build-iterated-agentic-loop into design-control-loop, `disable-model-invocation` flags, pi-frontmatter on rpi agents, `@v5` action bumps) were reverted on 2026-11-19; their surviving value moved into `pi/**`. History: cbd2577 (fold), 2dff993 (bumps), 9aa7158 (rpi agents).
 

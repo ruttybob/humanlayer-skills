@@ -11,3 +11,9 @@ Machine-enforced decisions live in `scripts/check-sync-invariants.ts`; keep the 
 ## Syncing
 
 Syncing runs through the `sync-upstream` skill. Consult the ledger before merging. When upstream touches a recorded decision, keep the decision unless the user picks upstream. A genuinely ambiguous call is a question: ask the user in an interactive run, or leave it as a SKIPPED entry with the question spelled out in the sync PR body when running in CI.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub (`ruttybob/humanlayer-skills`) via the `gh` CLI. See `docs/agents/issue-tracker.md`.
